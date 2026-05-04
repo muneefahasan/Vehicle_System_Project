@@ -264,9 +264,13 @@ export async function loadDashboard() {
         const contentDiv = document.getElementById("dashboard-content");
         document.getElementById("user-email").textContent = user.nic;
 
-        // Helper to add Notification Button
+        // Helper to add Notification Button (Only if NOT police)
         const headerControls = document.querySelector(".header-controls");
-        if (!document.getElementById("notification-btn")) {
+        const existingNotifBtn = document.getElementById("notification-btn");
+
+        if (user.role === "police") {
+            if (existingNotifBtn) existingNotifBtn.remove();
+        } else if (!existingNotifBtn) {
             const notifBtn = document.createElement("button");
             notifBtn.id = "notification-btn";
             notifBtn.className = "notification-btn";

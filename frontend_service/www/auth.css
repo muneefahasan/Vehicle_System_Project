@@ -125,6 +125,9 @@
 .back-btn {
     cursor: pointer;
     transition: all 0.2s;
+    margin-top: -10px; /* Move slightly upward */
+    margin-bottom: 25px; /* Add spacing above content box */
+    align-self: flex-start; /* Ensure left alignment */
 }
 
 .back-btn:hover {

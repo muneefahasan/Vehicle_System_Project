@@ -268,7 +268,7 @@ export async function loadDashboard() {
         const headerControls = document.querySelector(".header-controls");
         const existingNotifBtn = document.getElementById("notification-btn");
 
-        if (user.role === "police") {
+        if (user.role === "police" || user.role === "dmt") {
             if (existingNotifBtn) existingNotifBtn.remove();
         } else if (!existingNotifBtn) {
             const notifBtn = document.createElement("button");
